@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://smilecroatia.com/sitemap.xml
+Sitemap: https://smilecroatia.net/sitemap.xml

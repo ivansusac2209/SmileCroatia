@@ -23,7 +23,7 @@ const treatments: Record<string, {
     image: '/images/package-implants.jpg',
     alt: 'Dental implant model illustrating replacement of a missing tooth',
     mayHelp: ['Replacing one or more missing teeth', 'Discussing fixed replacement options', 'Understanding whether additional procedures may be needed'],
-    planning: ['Share any existing treatment plan or recent dental imaging', 'Ask the clinic about treatment stages and healing time', 'Confirm how many visits may be needed before arranging travel'],
+    planning: ['Ask the clinic which records it needs and how to provide them through an agreed secure channel', 'Ask the clinic about treatment stages and healing time', 'Confirm how many visits may be needed before arranging travel'],
     note: 'Implant treatment often involves more than one stage and may require healing time between visits. Suitability, timing and outcomes vary by patient.',
   },
   'crowns-bridges': {
@@ -33,7 +33,7 @@ const treatments: Record<string, {
     image: '/images/package-crowns.jpg',
     alt: 'Ceramic crowns used in restorative dentistry',
     mayHelp: ['Restoring a damaged or weakened tooth', 'Replacing a missing tooth with a bridge in suitable cases', 'Discussing material choices and appearance'],
-    planning: ['Share a dentist’s recommendation or relevant dental images', 'Discuss material options and what each option involves', 'Confirm the proposed number of appointments and written costs'],
+    planning: ['Ask the clinic which information it needs and how to provide it through an agreed secure channel', 'Discuss material options and what each option involves', 'Confirm the proposed number of appointments and written costs'],
     note: 'Not every tooth is suitable for a crown or bridge. A dentist should explain the benefits, limitations and alternatives for your case.',
   },
   'dental-veneers': {
@@ -53,7 +53,7 @@ const treatments: Record<string, {
     image: '/images/step-upload.jpg',
     alt: 'Patient discussing dental care with a clinician',
     mayHelp: ['Bringing several smile concerns together', 'Understanding possible combinations of treatments', 'Planning priorities, stages and practical arrangements'],
-    planning: ['Tell us what you would like to improve and share any available records', 'Ask the clinic to explain each recommended treatment and alternative', 'Agree the scope, timeline, costs and visit schedule before booking travel'],
+    planning: ['Tell us in general terms what you are interested in; do not send clinical records through this website', 'Ask the clinic to explain each recommended treatment and alternative', 'Agree the scope, timeline, costs and visit schedule before booking travel'],
     note: 'A smile makeover is not one standard procedure. The appropriate plan, number of visits and final result depend on individual clinical assessment.',
   },
 }
@@ -113,7 +113,7 @@ const treatment = computed(() => treatments[String(route.params.slug)] ?? null)
     <div class="mt-10 flex flex-col items-start justify-between gap-4 bg-[#f5f8fa] p-6 sm:flex-row sm:items-center sm:p-8">
       <div>
         <h2 class="text-2xl text-navy-900">Understand your options before you travel</h2>
-        <p class="mt-2 max-w-2xl text-sm leading-6 text-muted">Send us your questions and any relevant documents. We can help coordinate the next steps with a partner clinic and explain the agreed travel arrangements.</p>
+        <p class="mt-2 max-w-2xl text-sm leading-6 text-muted">Send us a general inquiry using the contact form. Do not attach or email clinical documents; ask us about a secure sharing process once one has been arranged.</p>
       </div>
       <BaseButton :to="{ name: 'contact-details' }" class="shrink-0">Get My Personalized Proposal <ArrowRight class="size-4" /></BaseButton>
     </div>

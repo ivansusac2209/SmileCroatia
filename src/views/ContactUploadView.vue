@@ -1,11 +1,9 @@
 <script setup lang="ts">
-import { ref, watch } from 'vue'
+import { ref } from 'vue'
 import { useRouter } from 'vue-router'
-import { ArrowRight, Check, LoaderCircle } from 'lucide-vue-next'
+import { ArrowRight, LoaderCircle } from 'lucide-vue-next'
 import InquiryStepper from '@/components/contact/InquiryStepper.vue'
-import FileDropzone from '@/components/contact/FileDropzone.vue'
 import FormField from '@/components/ui/FormField.vue'
-import TextareaCounter from '@/components/ui/TextareaCounter.vue'
 import BaseButton from '@/components/ui/BaseButton.vue'
 import { inputClasses } from '@/components/ui/inputClasses'
 import { useInquiryStore } from '@/stores/inquiry'
@@ -16,25 +14,18 @@ const router = useRouter()
 const sending = ref(false)
 const error = ref('')
 
-const examples = [
-  'Treatment plan from your dentist',
-  'X-rays or 3D scans (CBCT)',
-  'Photos of your teeth',
-  'Any other relevant documents',
-]
-
-watch(() => store.needs, () => store.persist())
-
 async function onSubmit() {
   error.value = ''
   sending.value = true
   try {
-    await submitInquiry({ details: store.details, needs: store.needs, files: store.files })
+    await submitInquiry({ details: store.details })
     store.markSubmitted()
     router.push({ name: 'contact-sent' })
   } catch (e) {
     console.error(e)
-    error.value = 'We could not send your inquiry right now. Your details should still be available on this page. Please try again in a moment. If the problem continues, contact us directly.'
+    error.value = e instanceof Error
+      ? e.message
+      : 'We could not send your inquiry right now. Please try again in a moment.'
   } finally {
     sending.value = false
   }
@@ -47,84 +38,59 @@ async function onSubmit() {
 
     <div class="mx-auto mt-10 max-w-4xl">
       <header class="text-center">
-        <h1 class="text-3xl text-navy-900 sm:text-4xl">Share Your Dental Information</h1>
+        <h1 class="text-3xl text-navy-900 sm:text-4xl">Plan Your Visit</h1>
         <p class="mx-auto mt-3 max-w-xl text-sm leading-6 text-muted">
-          If you have a treatment plan or dental records, you can share them here, but they are optional. Tell us what you are looking for and add any travel preferences. We will review your inquiry and aim to reply within 1–3 business days with a personalized proposal outlining estimated pricing and package inclusions. Any treatment recommendation must be confirmed by a dental professional.
+          Add any travel details you already know. These are preferences, not confirmed bookings. We will aim to reply
+          within one business day with information about the next steps.
         </p>
       </header>
 
       <form class="mt-10" novalidate @submit.prevent="onSubmit">
-        <div class="grid gap-8 md:grid-cols-2">
-          <div>
-            <FileDropzone v-model="store.files" />
-            <div class="mt-5 rounded-lg border border-line bg-surface p-4">
-            <p class="text-sm font-medium text-navy-900">A few helpful notes</p>
-            <p class="mt-2 text-xs leading-relaxed text-muted">
-              You can start with the information you have. If you do not have scans or an existing treatment plan yet,
-              you can still describe what you need and ask a question.
-            </p>
-            <p class="mt-2 text-xs leading-relaxed text-muted">
-              Dental documents may contain sensitive health information. Please share only files relevant to your inquiry
-              and remove unrelated personal details where possible.
-            </p>
-          </div>
-          <p class="mt-5 text-sm text-navy-900">Helpful examples (all optional):</p>
-            <ul class="mt-2 space-y-1 text-xs text-muted">
-              <li v-for="item in examples" :key="item" class="flex items-center gap-2">
-                <Check class="size-3.5 shrink-0 text-navy-800" /> {{ item }}
-              </li>
-            </ul>
-          </div>
-
-          <div class="flex flex-col">
-            <FormField id="needs" label="Tell us about your dental needs" optional>
-              <TextareaCounter
-                id="needs"
-                v-model="store.needs"
-                :max="1000"
-                 :rows="4"
-                placeholder="E.g. I am interested in crowns or implants and would like to understand the estimated cost and likely number of visits."
-              />
-            </FormField>
-
-            <div class="mt-7 border-t border-line pt-6">
-              <h2 class="text-lg font-semibold text-navy-900">Your travel preferences</h2>
-              <p class="mt-1 text-sm leading-6 text-muted">These dates are flexible preferences, not fixed commitments. If your dates are not decided yet, you can leave them blank.</p>
-              <div class="mt-4 grid grid-cols-1 items-start gap-3 sm:grid-cols-2 [&>div>label]:flex [&>div>label]:min-h-10 [&>div>label]:items-end">
-                <FormField id="arrival" label="Preferred arrival" optional>
-                  <input id="arrival" v-model="store.details.preferredArrival" type="date" :class="inputClasses()" />
-                </FormField>
-                <FormField id="departure" label="Preferred departure" optional>
-                  <input id="departure" v-model="store.details.preferredDeparture" type="date" :min="store.details.preferredArrival || undefined" :class="inputClasses()" />
-                </FormField>
-                <FormField id="travelers" label="Number of travelers" optional>
-                  <select id="travelers" v-model="store.details.travelers" :class="inputClasses()">
-                    <option value="1">1 traveler</option>
-                    <option value="2">2 travelers</option>
-                    <option value="3">3 travelers</option>
-                    <option value="4+">4 or more</option>
-                  </select>
-                </FormField>
-                <div class="sm:col-span-2">
-                  <FormField id="travelPreferences" label="Accommodation, transfers or other requests" optional>
-                    <TextareaCounter id="travelPreferences" v-model="store.details.travelPreferences" :max="1000" :rows="2" placeholder="E.g. hotel preferences, airport pickup, mobility needs or flexible dates." />
-                  </FormField>
-                </div>
-              </div>
-            </div>
-
-            <p class="mt-5 text-xs leading-relaxed text-muted">
-              Your information will be used to respond to your inquiry and assess the next steps. Please do not upload
-              identity documents or information that is not needed for an initial dental review.
-            </p>
-
-            <p v-if="error" class="mt-4 rounded-lg border border-red-200 bg-red-50 p-3 text-sm leading-6 text-danger" role="alert">{{ error }}</p>
-
-
-          </div>
+        <div class="mx-auto grid max-w-2xl gap-5 sm:grid-cols-2">
+          <FormField id="arrival" label="Preferred arrival date" optional>
+            <input id="arrival" v-model="store.details.preferredArrival" type="date" :class="inputClasses()" />
+          </FormField>
+          <FormField id="departure" label="Preferred departure date" optional>
+            <input
+              id="departure"
+              v-model="store.details.preferredDeparture"
+              type="date"
+              :min="store.details.preferredArrival || undefined"
+              :class="inputClasses()"
+            />
+          </FormField>
+          <FormField id="travelers" label="Number of travelers" optional>
+            <select id="travelers" v-model="store.details.travelers" :class="inputClasses()">
+              <option value="1">1 traveler</option>
+              <option value="2">2 travelers</option>
+              <option value="3">3 travelers</option>
+              <option value="4+">4 or more</option>
+            </select>
+          </FormField>
+          <FormField id="accommodationPreference" label="Accommodation preference" optional>
+            <select id="accommodationPreference" v-model="store.details.accommodationPreference" :class="inputClasses()">
+              <option value="no-preference">No preference</option>
+              <option value="hotel">Hotel</option>
+              <option value="apartment">Apartment</option>
+            </select>
+          </FormField>
         </div>
-        <div class="sticky bottom-0 z-20 mt-5 flex flex-col gap-2 border-t border-line bg-white/95 py-3 backdrop-blur sm:mt-6 sm:flex-row sm:items-center sm:justify-between">
-          <p class="max-w-xl text-xs leading-5 text-muted">After you send your inquiry, we aim to reply within 1–3 business days. Sending an inquiry does not commit you to treatment or travel bookings.</p>
+
+        <div class="mx-auto mt-6 max-w-2xl rounded-lg border border-line bg-surface p-4">
+          <p class="text-sm font-medium text-navy-900">Important: do not upload or email dental records yet</p>
+          <p class="mt-2 text-xs leading-relaxed text-muted">
+            This form does not accept files or health information. Do not send X-rays, scans, photographs of your teeth,
+            diagnoses, medical history or treatment plans by email. We are separating travel inquiries from clinical
+            records while a secure document-sharing process and the required privacy arrangements are finalized.
+          </p>
+        </div>
+
+        <p v-if="error" class="mx-auto mt-4 max-w-2xl rounded-lg border border-red-200 bg-red-50 p-3 text-sm leading-6 text-danger" role="alert">{{ error }}</p>
+
+        <div class="sticky bottom-0 z-20 mt-7 flex flex-col gap-2 border-t border-line bg-white/95 py-3 backdrop-blur sm:flex-row sm:items-center sm:justify-between">
+          <p class="max-w-xl text-xs leading-5 text-muted">
+            Sending an inquiry does not commit you to treatment or travel bookings. Please share only the contact and travel details requested above.
+          </p>
           <BaseButton type="submit" :disabled="sending" class="w-full shrink-0 sm:w-auto">
             <template v-if="sending"><LoaderCircle class="size-4 animate-spin" /> Sending inquiry…</template>
             <template v-else>Send My Inquiry <ArrowRight class="size-4" /></template>

@@ -3,8 +3,6 @@ import { countries } from '@/lib/countries'
 
 export interface InquiryPayload {
   details: InquiryDetails
-  needs: string
-  files: File[]
 }
 
 function countryName(code: string): string {
@@ -12,29 +10,30 @@ function countryName(code: string): string {
 }
 
 /**
- * Sends the inquiry and optional files to our same-origin Cloudflare Worker.
- * The Worker validates the payload and sends the email through Resend.
+ * Sends contact and travel-planning details only.
+ * Clinical records and health information are deliberately not accepted by this endpoint.
  */
-export async function submitInquiry({ details, needs, files }: InquiryPayload): Promise<void> {
+export async function submitInquiry({ details }: InquiryPayload): Promise<void> {
   const dial = countries.find((c) => c.code === details.phoneCountry)?.dialCode ?? ''
-  const form = new FormData()
-  form.append('name', details.fullName)
-  form.append('email', details.email)
-  form.append('phone', `${dial} ${details.phone}`.trim())
-  form.append('country', countryName(details.country))
-  form.append('preferred_contact', details.contactMethod)
-  form.append('message', details.message)
-  form.append('preferred_arrival', details.preferredArrival)
-  form.append('preferred_departure', details.preferredDeparture)
-  form.append('travelers', details.travelers)
-  form.append('travel_preferences', details.travelPreferences)
-  form.append('dental_needs', needs)
-  files.forEach((file) => form.append('attachment', file, file.name))
+  const payload = {
+    name: details.fullName,
+    email: details.email,
+    phone: `${dial} ${details.phone}`.trim(),
+    country: countryName(details.country),
+    preferred_contact: details.contactMethod,
+    preferred_arrival: details.preferredArrival,
+    preferred_departure: details.preferredDeparture,
+    travelers: details.travelers,
+    accommodation_preference: details.accommodationPreference,
+  }
 
   const response = await fetch('/api/inquiry', {
     method: 'POST',
-    body: form,
-    headers: { Accept: 'application/json' },
+    headers: {
+      Accept: 'application/json',
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify(payload),
   })
 
   const result: unknown = await response.json().catch(() => null)

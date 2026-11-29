@@ -3,7 +3,7 @@ import { Check } from 'lucide-vue-next'
 
 defineProps<{ current: 1 | 2 | 3 }>()
 
-const steps = ['Your Details', 'Upload & Describe', 'Submit']
+const steps = ['Your Details', 'Travel Preferences', 'Submit']
 </script>
 
 <template>

@@ -3,6 +3,8 @@ import HomeView from '@/views/HomeView.vue'
 import TreatmentView from '@/views/TreatmentView.vue'
 import { useInquiryStore } from '@/stores/inquiry'
 
+const SITE_URL = 'https://smilecroatia.net'
+
 export const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes: [
@@ -35,7 +37,7 @@ export const router = createRouter({
       path: '/contact/upload',
       name: 'contact-upload',
       component: () => import('@/views/ContactUploadView.vue'),
-      meta: { title: 'Send Your Dental Inquiry | SmileCroatia', robots: 'noindex, nofollow', requiresDetails: true },
+      meta: { title: 'Plan Your Visit | SmileCroatia', robots: 'noindex, nofollow', requiresDetails: true },
     },
     {
       path: '/contact/sent',
@@ -97,16 +99,18 @@ router.afterEach((to) => {
   }
 
   const description = specificSeo?.description ?? (to.meta.description as string) ?? 'Personalized dental care proposals in Croatia with SmileCroatia.'
+  const canonicalUrl = SITE_URL + to.path
   setMeta('meta[name="description"]', 'content', description)
   setMeta('meta[name="robots"]', 'content', (to.meta.robots as string) ?? 'index, follow')
+  setMeta('meta[property="og:site_name"]', 'content', 'SmileCroatia')
   setMeta('meta[property="og:title"]', 'content', document.title)
   setMeta('meta[name="twitter:title"]', 'content', document.title)
   setMeta('meta[name="twitter:description"]', 'content', description)
   setMeta('meta[property="og:description"]', 'content', description)
-  setMeta('meta[property="og:image"]', 'content', 'https://smilecroatia.com/images/hero.jpg')
+  setMeta('meta[property="og:image"]', 'content', SITE_URL + '/images/hero.jpg')
   setMeta('meta[name="twitter:card"]', 'content', 'summary_large_image')
-  setMeta('meta[name="twitter:image"]', 'content', 'https://smilecroatia.com/images/hero.jpg')
-  setMeta('meta[property="og:url"]', 'content', 'https://smilecroatia.com' + to.path)
+  setMeta('meta[name="twitter:image"]', 'content', SITE_URL + '/images/hero.jpg')
+  setMeta('meta[property="og:url"]', 'content', canonicalUrl)
 
   let canonical = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]')
   if (!canonical) {
@@ -114,5 +118,5 @@ router.afterEach((to) => {
     canonical.rel = 'canonical'
     document.head.appendChild(canonical)
   }
-  canonical.href = 'https://smilecroatia.com' + to.path
+  canonical.href = canonicalUrl
 })

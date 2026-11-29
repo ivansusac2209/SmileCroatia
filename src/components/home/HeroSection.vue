@@ -16,8 +16,8 @@ import BaseButton from '@/components/ui/BaseButton.vue'
           Your Smile, Our Priority
         </h1>
         <p class="mt-3 w-full max-w-full text-[15px] leading-[1.55] text-navy-800 sm:mt-5 sm:max-w-xl sm:text-lg sm:leading-7">
-          <span class="sm:hidden">Dental care and your stay in Croatia, coordinated through one point of contact. Your dentist guides treatment decisions; we help organize appointments, accommodation and local transfers.</span>
-          <span class="hidden sm:inline">Plan your dental treatment and your stay in Croatia with one point of contact. We coordinate communication with dental providers, appointments, accommodation and local transfers, while your dentist guides all clinical decisions. You book your flights; we help organize the rest.</span>
+          <span class="sm:hidden">Your dental trip to Croatia, brought together in one personalized package: dental care, accommodation and local transfers, with flights as an optional extra.</span>
+          <span class="hidden sm:inline">One personalized dental trip to Croatia, brought together by SmileCroatia. Your package combines dental treatment, accommodation and local transfers, with the option to include your flights. Clinical decisions and treatment recommendations remain with your qualified dental professional.</span>
         </p>
         <div class="mt-4 flex w-full min-w-0 max-w-full flex-col gap-2 sm:mt-7 sm:flex-row sm:gap-3">
           <BaseButton :to="{ name: 'contact-details' }">Get My Personalized Proposal <ArrowRight class="size-4" /></BaseButton>
@@ -30,9 +30,9 @@ import BaseButton from '@/components/ui/BaseButton.vue'
           fetchpriority="high"
         />
         <ul class="mt-4 grid w-full min-w-0 grid-cols-2 gap-2 sm:mt-9 sm:max-w-lg sm:grid-cols-3 sm:gap-5">
-          <li class="flex min-w-0 items-center gap-2.5 rounded-lg border border-[#e1e8ed] bg-white/80 p-3 text-sm font-medium leading-5 text-navy-900 sm:gap-2 sm:rounded-none sm:border-0 sm:bg-transparent sm:p-0 sm:text-xs"><Stethoscope class="size-6 shrink-0 sm:size-7" stroke-width="1.5" /><span>Dentist-led<br />treatment decisions</span></li>
-          <li class="flex min-w-0 items-center gap-2.5 rounded-lg border border-[#e1e8ed] bg-white/80 p-3 text-sm font-medium leading-5 text-navy-900 sm:gap-2 sm:rounded-none sm:border-0 sm:bg-transparent sm:p-0 sm:text-xs"><Users class="size-6 shrink-0 sm:size-7" stroke-width="1.5" /><span>Clinic & appointment<br />coordination</span></li>
-          <li class="col-span-2 flex min-w-0 items-center gap-2.5 rounded-lg border border-[#e1e8ed] bg-white/80 p-3 text-sm font-medium leading-5 text-navy-900 sm:col-span-1 sm:gap-2 sm:rounded-none sm:border-0 sm:bg-transparent sm:p-0 sm:text-xs"><Plane class="size-6 shrink-0 sm:size-7" stroke-width="1.5" /><span>Accommodation & local transfers</span></li>
+          <li class="flex min-w-0 items-center gap-2.5 rounded-lg border border-[#e1e8ed] bg-white/80 p-3 text-sm font-medium leading-5 text-navy-900 sm:gap-2 sm:rounded-none sm:border-0 sm:bg-transparent sm:p-0 sm:text-xs"><Stethoscope class="size-6 shrink-0 sm:size-7" stroke-width="1.5" /><span>Dental care<br />with clinical oversight</span></li>
+          <li class="flex min-w-0 items-center gap-2.5 rounded-lg border border-[#e1e8ed] bg-white/80 p-3 text-sm font-medium leading-5 text-navy-900 sm:gap-2 sm:rounded-none sm:border-0 sm:bg-transparent sm:p-0 sm:text-xs"><Users class="size-6 shrink-0 sm:size-7" stroke-width="1.5" /><span>One coordinated<br />travel package</span></li>
+          <li class="col-span-2 flex min-w-0 items-center gap-2.5 rounded-lg border border-[#e1e8ed] bg-white/80 p-3 text-sm font-medium leading-5 text-navy-900 sm:col-span-1 sm:gap-2 sm:rounded-none sm:border-0 sm:bg-transparent sm:p-0 sm:text-xs"><Plane class="size-6 shrink-0 sm:size-7" stroke-width="1.5" /><span>Flights optional</span></li>
         </ul>
       </div>
     </div>
