@@ -109,15 +109,15 @@ const treatment = computed(() => treatments[String(route.params.slug)] ?? null)
       <h2 id="related-treatments-title" class="text-2xl text-navy-900">Explore related dental treatments</h2>
       <p class="mt-2 text-sm leading-6 text-muted">Compare other treatment options and discuss their suitability with a qualified dental professional.</p>
       <nav aria-label="Related dental treatments" class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-        <RouterLink
-          v-for="(item, slug) in treatments"
-          v-if="slug !== String(route.params.slug)"
-          :key="slug"
-          :to="{ name: 'treatment-detail', params: { slug } }"
-          class="rounded-md border border-line p-4 text-sm font-semibold text-sky-700 transition-colors hover:border-sky-700 hover:text-navy-900"
-        >
-          {{ item.title }} <span aria-hidden="true">→</span>
-        </RouterLink>
+        <template v-for="(item, slug) in treatments" :key="slug">
+          <RouterLink
+            v-if="slug !== String(route.params.slug)"
+            :to="{ name: 'treatment-detail', params: { slug } }"
+            class="rounded-md border border-line p-4 text-sm font-semibold text-sky-700 transition-colors hover:border-sky-700 hover:text-navy-900"
+          >
+            {{ item.title }} <span aria-hidden="true">→</span>
+          </RouterLink>
+        </template>
       </nav>
       <RouterLink :to="{ path: '/', hash: '#dental-treatments' }" class="mt-4 inline-flex text-sm font-semibold text-sky-700 hover:text-navy-900">View all treatment options</RouterLink>
     </section>
