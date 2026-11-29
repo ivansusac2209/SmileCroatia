@@ -41,7 +41,7 @@ async function onSubmit() {
         <h1 class="text-3xl text-navy-900 sm:text-4xl">Plan Your Visit</h1>
         <p class="mx-auto mt-3 max-w-xl text-sm leading-6 text-muted">
           Add any travel details you already know. These are preferences, not confirmed bookings. We will aim to reply
-          within 1–3 business days with information about the next steps.
+          within one business day with information about the next steps.
         </p>
       </header>
 
