@@ -5,7 +5,6 @@ import { ArrowRight, ChevronDown } from 'lucide-vue-next'
 import InquiryStepper from '@/components/contact/InquiryStepper.vue'
 import PhoneInput from '@/components/contact/PhoneInput.vue'
 import FormField from '@/components/ui/FormField.vue'
-import TextareaCounter from '@/components/ui/TextareaCounter.vue'
 import BaseButton from '@/components/ui/BaseButton.vue'
 import { inputClasses } from '@/components/ui/inputClasses'
 import { useInquiryStore, type ContactMethod } from '@/stores/inquiry'
@@ -33,7 +32,6 @@ function validate() {
   return !errors.fullName && !errors.email && !errors.phone
 }
 
-// Once a field shows an error, re-check it as the user corrects it
 watch(() => d.fullName, () => errors.fullName && (errors.fullName = v.required(d.fullName, 'Full name')))
 watch(() => d.email, () => errors.email && (errors.email = v.email(d.email)))
 watch([() => d.phone, () => d.phoneCountry], () => errors.phone && (errors.phone = v.phone(d.phone, d.phoneCountry)))
@@ -55,9 +53,9 @@ function onSubmit() {
 
     <div class="mx-auto mt-10 max-w-4xl">
       <header class="text-center">
-        <h1 class="text-3xl text-navy-900 sm:text-4xl">Your Details</h1>
-        <p class="mt-3 text-sm leading-6 text-muted">Share your contact details so we can respond to your inquiry and prepare your personalized plan.</p>
-        <p class="mx-auto mt-2 max-w-xl text-xs leading-5 text-muted">Your name, email and phone number are required. On the next step, you can share dental records and travel preferences if you have them.</p>
+        <h1 class="text-3xl text-navy-900 sm:text-4xl">Your Contact Details</h1>
+        <p class="mt-3 text-sm leading-6 text-muted">Share your contact details so we can respond to your inquiry and help plan your visit.</p>
+        <p class="mx-auto mt-2 max-w-xl text-xs leading-5 text-muted">Your name, email address and phone number are required. You can add your preferred travel dates on the next step.</p>
       </header>
 
       <form class="mt-10" novalidate @submit.prevent="onSubmit">
@@ -69,6 +67,7 @@ function onSubmit() {
                 v-model="d.fullName"
                 type="text"
                 autocomplete="name"
+                maxlength="120"
                 placeholder="John Smith"
                 :class="inputClasses(errors.fullName)"
                 :aria-invalid="!!errors.fullName"
@@ -82,6 +81,7 @@ function onSubmit() {
                 v-model="d.email"
                 type="email"
                 autocomplete="email"
+                maxlength="254"
                 placeholder="john@email.com"
                 :class="inputClasses(errors.email)"
                 :aria-invalid="!!errors.email"
@@ -113,21 +113,18 @@ function onSubmit() {
                 </label>
               </div>
             </fieldset>
-
-            <FormField id="message" label="Additional message" optional>
-              <TextareaCounter
-                id="message"
-                v-model="d.message"
-                :max="500"
-                :rows="5"
-                placeholder="Feel free to share any additional information, questions or preferences."
-              />
-            </FormField>
+            <div class="rounded-lg border border-line bg-surface p-4">
+              <p class="text-sm font-medium text-navy-900">Please do not send medical information here</p>
+              <p class="mt-2 text-xs leading-relaxed text-muted">
+                This form is currently for contact and travel-planning details only. Do not enter diagnoses, medical history,
+                treatment notes or other health information. Do not email dental records or X-rays. A secure document-sharing
+                process must be arranged before any clinical records are transferred.
+              </p>
+            </div>
           </div>
         </div>
 
-        <p class="mt-6 text-xs leading-5 text-muted">Not sure about your treatment details yet? That is okay. You can still send an inquiry with the information you have.</p>
-        <div class="mt-5 flex justify-end">
+        <div class="mt-6 flex justify-end">
           <BaseButton type="submit" class="w-full sm:w-auto">Continue <ArrowRight class="size-4" /></BaseButton>
         </div>
       </form>
