@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { reactive, watch } from 'vue'
+import { reactive } from 'vue'
 import { useRouter } from 'vue-router'
 import { ArrowRight, ChevronDown } from 'lucide-vue-next'
 import InquiryStepper from '@/components/contact/InquiryStepper.vue'
@@ -23,8 +23,6 @@ const contactMethods: { value: ContactMethod; label: string }[] = [
   { value: 'whatsapp', label: 'WhatsApp' },
 ]
 
-watch(() => store.details, () => store.persist(), { deep: true })
-
 function validate() {
   errors.fullName = v.required(d.fullName, 'Full name')
   errors.email = v.email(d.email)
@@ -42,7 +40,6 @@ function onSubmit() {
     return
   }
   store.detailsComplete = true
-  store.persist()
   router.push({ name: 'contact-upload' })
 }
 </script>
