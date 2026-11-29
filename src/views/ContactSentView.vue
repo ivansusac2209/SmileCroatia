@@ -7,7 +7,7 @@ const store = useInquiryStore()
 
 const nextSteps = [
   { icon: FileSearch, title: '1. We review your request', text: 'We review your contact details and travel preferences.' },
-  { icon: ClipboardList, title: '2. Your proposal in 1–3 business days', text: 'We aim to reply with an individual proposal outlining estimated costs, what is included and the next steps. A dental professional confirms clinical recommendations.' },
+  { icon: ClipboardList, title: '2. Your proposal in one business day', text: 'We aim to reply with an individual proposal outlining estimated costs, what is included and the next steps. A dental professional confirms clinical recommendations.' },
   { icon: Headset, title: '3. You decide what happens next', text: 'There is no need to book flights yet. If you accept the proposal, your coordinator will help arrange the agreed appointments and travel details.' },
 ]
 </script>
@@ -20,7 +20,7 @@ const nextSteps = [
       </div>
       <h1 class="mt-6 text-3xl text-navy-900 sm:text-4xl">Your Inquiry Has Been Sent!</h1>
       <p class="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-muted">
-        Thank you{{ store.firstName ? `, ${store.firstName}` : '' }}! We’ve received your inquiry. We aim to contact you within 1–3 business days with a personalized proposal based on the information you shared.
+        Thank you{{ store.firstName ? `, ${store.firstName}` : '' }}! We’ve received your inquiry. We aim to contact you within one business day with a personalized proposal based on the information you shared.
         Final treatment recommendations and costs depend on review by a dental professional.
       </p>
 
