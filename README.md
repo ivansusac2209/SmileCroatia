@@ -14,7 +14,7 @@ npm run preview
 
 ## Inquiry email setup (Cloudflare Worker + Resend)
 
-The browser sends a JSON inquiry to the same-origin `/api/inquiry` Worker endpoint. The Worker validates the request and sends a notification using the Resend API. The Resend API key is used server-side only and must never be exposed through a `VITE_*` variable or committed to Git.
+The browser sends a JSON inquiry to the same-origin `/api/inquiry` Worker endpoint. The Worker validates the request, sends a notification to the business inbox using the Resend API, and attempts a separate automatic receipt confirmation to the email address submitted through the website form. The automatic confirmation is not sent for ordinary emails sent directly to the business inbox. The Resend API key is used server-side only and must never be exposed through a `VITE_*` variable or committed to Git.
 
 ### Production setup
 
