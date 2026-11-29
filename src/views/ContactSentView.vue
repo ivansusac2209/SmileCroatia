@@ -6,7 +6,7 @@ import { useInquiryStore } from '@/stores/inquiry'
 const store = useInquiryStore()
 
 const nextSteps = [
-  { icon: FileSearch, title: '1. We review your request', text: 'We review your goals, available dental records and travel preferences.' },
+  { icon: FileSearch, title: '1. We review your request', text: 'We review your contact details and travel preferences.' },
   { icon: ClipboardList, title: '2. Your proposal in 1–3 business days', text: 'We aim to reply with an individual proposal outlining estimated costs, what is included and the next steps. A dental professional confirms clinical recommendations.' },
   { icon: Headset, title: '3. You decide what happens next', text: 'There is no need to book flights yet. If you accept the proposal, your coordinator will help arrange the agreed appointments and travel details.' },
 ]
