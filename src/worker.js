@@ -4,14 +4,13 @@ const CONTACT_METHODS = new Set(['email', 'phone', 'whatsapp'])
 const TRAVELER_COUNTS = new Set(['1', '2', '3', '4+'])
 const ACCOMMODATION_PREFERENCES = new Set(['no-preference', 'hotel', 'apartment'])
 
-function securityHeaders(headers = {}) {
-  return {
-    ...headers,
-    'x-content-type-options': 'nosniff',
-    'x-frame-options': 'DENY',
-    'referrer-policy': 'strict-origin-when-cross-origin',
-    'permissions-policy': 'camera=(), microphone=(), geolocation=()',
-  }
+function securityHeaders(source = {}) {
+  const headers = new Headers(source)
+  headers.set('x-content-type-options', 'nosniff')
+  headers.set('x-frame-options', 'DENY')
+  headers.set('referrer-policy', 'strict-origin-when-cross-origin')
+  headers.set('permissions-policy', 'camera=(), microphone=(), geolocation=()')
+  return headers
 }
 
 function json(data, status = 200) {
@@ -44,7 +43,7 @@ function escapeHtml(value) {
 function isIsoDateOrEmpty(value) {
   if (!value) return true
   if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false
-  const date = new Date(`${value}T00:00:00.000Z`)
+  const date = new Date(value + 'T00:00:00.000Z')
   return !Number.isNaN(date.getTime()) && date.toISOString().slice(0, 10) === value
 }
 
@@ -64,8 +63,9 @@ async function sendInquiry(request, env) {
     return json({ error: 'Unsupported request format.' }, 415)
   }
 
-  if (!env.RESEND_API_KEY || !env.RESEND_FROM_EMAIL || !env.RESEND_TO_EMAIL) {
-    return json({ error: 'The inquiry service is not configured yet. Please try again later.' }, 503)
+  const contentLength = Number(request.headers.get('content-length') || 0)
+  if (contentLength > MAX_REQUEST_BYTES) {
+    return json({ error: 'The inquiry is too large. Please shorten the information and try again.' }, 413)
   }
 
   let rawBody
@@ -77,6 +77,10 @@ async function sendInquiry(request, env) {
 
   if (rawBody.byteLength > MAX_REQUEST_BYTES) {
     return json({ error: 'The inquiry is too large. Please shorten the information and try again.' }, 413)
+  }
+
+  if (!env.RESEND_API_KEY || !env.RESEND_FROM_EMAIL || !env.RESEND_TO_EMAIL) {
+    return json({ error: 'The inquiry service is not configured yet. Please try again later.' }, 503)
   }
 
   let data
@@ -133,48 +137,46 @@ async function sendInquiry(request, env) {
   const text = [
     'New inquiry from SmileCroatia',
     '',
-    `Name: ${name}`,
-    `Email: ${email}`,
-    `Phone: ${phone || 'Not provided'}`,
-    `Country: ${country || 'Not provided'}`,
-    `Preferred contact: ${preferredContact || 'Not provided'}`,
-    `Preferred arrival: ${preferredArrival || 'Not provided'}`,
-    `Preferred departure: ${preferredDeparture || 'Not provided'}`,
-    `Travelers: ${travelers || 'Not provided'}`,
-    `Accommodation preference: ${accommodationPreference || 'No preference'}`,
+    'Name: ' + name,
+    'Email: ' + email,
+    'Phone: ' + (phone || 'Not provided'),
+    'Country: ' + (country || 'Not provided'),
+    'Preferred contact: ' + (preferredContact || 'Not provided'),
+    'Preferred arrival: ' + (preferredArrival || 'Not provided'),
+    'Preferred departure: ' + (preferredDeparture || 'Not provided'),
+    'Travelers: ' + (travelers || 'Not provided'),
+    'Accommodation preference: ' + (accommodationPreference || 'No preference'),
     '',
     'This inquiry contains contact and travel-planning details only. No clinical records or attachments are accepted.',
   ].join('\n')
 
-  const html = `
-    <h2>New inquiry from SmileCroatia</h2>
-    <table cellpadding="8" cellspacing="0" border="1" style="border-collapse:collapse;border-color:#ddd">
-      <tr><th align="left">Name</th><td>${escapeHtml(name)}</td></tr>
-      <tr><th align="left">Email</th><td>${escapeHtml(email)}</td></tr>
-      <tr><th align="left">Phone</th><td>${escapeHtml(phone || 'Not provided')}</td></tr>
-      <tr><th align="left">Country</th><td>${escapeHtml(country || 'Not provided')}</td></tr>
-      <tr><th align="left">Preferred contact</th><td>${escapeHtml(preferredContact || 'Not provided')}</td></tr>
-      <tr><th align="left">Preferred arrival</th><td>${escapeHtml(preferredArrival || 'Not provided')}</td></tr>
-      <tr><th align="left">Preferred departure</th><td>${escapeHtml(preferredDeparture || 'Not provided')}</td></tr>
-      <tr><th align="left">Travelers</th><td>${escapeHtml(travelers || 'Not provided')}</td></tr>
-      <tr><th align="left">Accommodation preference</th><td>${escapeHtml(accommodationPreference || 'No preference')}</td></tr>
-    </table>
-    <p>This inquiry contains contact and travel-planning details only. No clinical records or attachments are accepted.</p>
-  `
+  const html = '<h2>New inquiry from SmileCroatia</h2>' +
+    '<table cellpadding="8" cellspacing="0" border="1" style="border-collapse:collapse;border-color:#ddd">' +
+    '<tr><th align="left">Name</th><td>' + escapeHtml(name) + '</td></tr>' +
+    '<tr><th align="left">Email</th><td>' + escapeHtml(email) + '</td></tr>' +
+    '<tr><th align="left">Phone</th><td>' + escapeHtml(phone || 'Not provided') + '</td></tr>' +
+    '<tr><th align="left">Country</th><td>' + escapeHtml(country || 'Not provided') + '</td></tr>' +
+    '<tr><th align="left">Preferred contact</th><td>' + escapeHtml(preferredContact || 'Not provided') + '</td></tr>' +
+    '<tr><th align="left">Preferred arrival</th><td>' + escapeHtml(preferredArrival || 'Not provided') + '</td></tr>' +
+    '<tr><th align="left">Preferred departure</th><td>' + escapeHtml(preferredDeparture || 'Not provided') + '</td></tr>' +
+    '<tr><th align="left">Travelers</th><td>' + escapeHtml(travelers || 'Not provided') + '</td></tr>' +
+    '<tr><th align="left">Accommodation preference</th><td>' + escapeHtml(accommodationPreference || 'No preference') + '</td></tr>' +
+    '</table>' +
+    '<p>This inquiry contains contact and travel-planning details only. No clinical records or attachments are accepted.</p>'
 
   let response
   try {
     response = await fetch('https://api.resend.com/emails', {
       method: 'POST',
       headers: {
-        authorization: `Bearer ${env.RESEND_API_KEY}`,
+        authorization: 'Bearer ' + env.RESEND_API_KEY,
         'content-type': 'application/json',
       },
       body: JSON.stringify({
         from: env.RESEND_FROM_EMAIL,
         to: [env.RESEND_TO_EMAIL],
         reply_to: email,
-        subject: `New SmileCroatia inquiry from ${name}`,
+        subject: 'New SmileCroatia inquiry from ' + name,
         text,
         html,
       }),
