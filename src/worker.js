@@ -211,7 +211,7 @@ async function sendInquiry(request, env) {
     'Kind regards,',
     'Smile Croatia Team',
     'info@smilecroatia.net',
-  ].join('\\n')
+  ].join('\n')
 
   const confirmationHtml = '<p>Hello ' + escapeHtml(name) + ',</p>' +
     '<p>Thank you for contacting Smile Croatia.</p>' +
