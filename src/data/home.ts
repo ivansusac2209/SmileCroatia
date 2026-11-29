@@ -1,5 +1,5 @@
 import type { Component } from 'vue'
-import { ShieldCheck, ClipboardCheck, UserRound, Plane, CircleCheck, Building2, MessagesSquare, Percent } from 'lucide-vue-next'
+import { ShieldCheck, ClipboardCheck, UserRound, Plane, Building2, CarFront } from 'lucide-vue-next'
 
 export interface IconText {
   icon: Component
@@ -36,10 +36,10 @@ export const steps = [
 ]
 
 export const stats: IconText[] = [
-  { icon: UserRound, title: '75+ happy clients', text: 'People who have trusted us with their dental journey' },
-  { icon: Percent, title: 'Save 30–70%', text: 'Potential savings on comparable dental treatments vs. the US and UK' },
-  { icon: Building2, title: 'Accommodation included', text: 'Your stay is arranged as part of your dental trip' },
-  { icon: Plane, title: 'Local transfers included', text: 'Help getting between your accommodation and appointments' },
+  { icon: ClipboardCheck, title: 'Dental treatment', text: 'The agreed clinical services are outlined in your proposal' },
+  { icon: Building2, title: 'Accommodation', text: 'Your stay is arranged as part of the package' },
+  { icon: CarFront, title: 'Local transfers', text: 'Transfers for your agreed itinerary are included' },
+  { icon: Plane, title: 'Flights optional', text: 'Choose a package with or without airfare' },
 ]
 
 export interface Package {
