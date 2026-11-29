@@ -56,8 +56,8 @@ function onSubmit() {
     <div class="mx-auto mt-10 max-w-4xl">
       <header class="text-center">
         <h1 class="text-3xl text-navy-900 sm:text-4xl">Your Details</h1>
-        <p class="mt-3 text-sm leading-6 text-muted">Share your contact details so we can respond to your inquiry and prepare your personalized plan.</p>
-        <p class="mx-auto mt-2 max-w-xl text-xs leading-5 text-muted">Your name, email and phone number are required. On the next step, you can share dental records and travel preferences if you have them.</p>
+        <p class="mt-3 text-sm leading-6 text-muted">Share your contact details so Vikano d.o.o. can respond to your general inquiry.</p>
+        <p class="mx-auto mt-2 max-w-xl text-xs leading-5 text-muted">Your name, email and phone number are required. Please do not submit medical records or sensitive health information through this form.</p>
       </header>
 
       <form class="mt-10" novalidate @submit.prevent="onSubmit">
@@ -114,7 +114,7 @@ function onSubmit() {
               </div>
             </fieldset>
 
-            <FormField id="message" label="Additional message" optional>
+            <FormField id="message" label="General question (do not include medical details)" optional>
               <TextareaCounter
                 id="message"
                 v-model="d.message"
