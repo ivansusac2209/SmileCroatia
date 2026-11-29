@@ -30,7 +30,7 @@ A successful browser response means Resend accepted the email request; it does n
 
 ## Upload limits
 
-The form accepts PDF, JPG/JPEG, PNG, WEBP and DICOM files. The Worker enforces a maximum of 5 files, 5 MB per file and 8 MB combined. Uploaded files are attached to the email and are not stored by this application.
+The form accepts PDF, JPG/JPEG, PNG, WEBP and DICOM files. The Worker enforces a maximum of 5 files, 5 MB per file and 20 MB combined. Uploaded files are attached to the email and are not stored by this application.
 
 ## Privacy
 
