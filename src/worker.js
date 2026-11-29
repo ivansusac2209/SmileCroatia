@@ -58,8 +58,8 @@ async function sendInquiry(request, env) {
     return json({ error: 'Invalid request origin.' }, 403)
   }
 
-  const contentType = request.headers.get('content-type') || ''
-  if (!contentType.toLowerCase().includes('application/json')) {
+  const contentType = (request.headers.get('content-type') || '').split(';', 1)[0].trim().toLowerCase()
+  if (contentType !== 'application/json') {
     return json({ error: 'Unsupported request format.' }, 415)
   }
 
