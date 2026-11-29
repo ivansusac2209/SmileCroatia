@@ -12,7 +12,7 @@ import { packages } from '@/data/home'
         <div class="max-w-3xl">
           <p class="text-xs font-semibold tracking-[0.15em] text-sky-700">TREATMENT OPTIONS</p>
           <h2 id="packages-title" class="mt-2 text-3xl text-navy-900 lg:text-4xl">Explore Our Dental Treatments</h2>
-          <p class="mt-3 text-sm leading-relaxed text-muted sm:text-base">Tell us what you would like to improve, and we’ll help coordinate the next steps with a dental provider. Your personalized proposal can bring treatment planning, accommodation and local transfers together in one clear plan.</p>
+          <p class="mt-3 text-sm leading-relaxed text-muted sm:text-base">Tell us what you would like to improve, and we’ll help coordinate the next steps with a dental provider. Your personalized package brings the agreed dental treatment, accommodation and local transfers together, with flights available as an optional extra.</p>
         </div>
         <RouterLink :to="{ name: 'contact-details' }" class="inline-flex shrink-0 items-center gap-2 text-sm font-semibold text-sky-700 hover:text-navy-800">Get My Personalized Proposal <ArrowRight class="size-4" /></RouterLink>
       </div>
@@ -27,7 +27,7 @@ import { packages } from '@/data/home'
       </div>
       <p class="mt-1 text-xs text-muted sm:hidden">Swipe to explore all treatments <span aria-hidden="true">→</span></p>
 
-      <p class="mt-4 text-xs leading-5 text-muted">All treatment options are subject to an individual assessment by a qualified dental professional. You book your flights separately; accommodation and local transfers are included as outlined in your personalized proposal.</p>
+      <p class="mt-4 text-xs leading-5 text-muted">All treatment options are subject to an individual assessment by a qualified dental professional. Your written proposal will identify the treatment and travel services included, the total package price and whether flights are included.</p>
       <div class="mt-6 flex flex-col items-start justify-between gap-3 border border-line bg-white p-5 sm:flex-row sm:items-center">
         <div>
           <h3 class="text-lg text-navy-900">Not sure which treatment you need?</h3>
