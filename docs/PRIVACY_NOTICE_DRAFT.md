@@ -37,7 +37,7 @@ Do not add marketing use to this list unless a separate, valid process and requi
 
 The current inquiry workflow sends submitted contact and travel-planning details from the website's Cloudflare Worker to the configured SmileCroatia business inbox using Resend.
 
-**[CONFIRM THE EXACT CLOUDFARE/RESEND SERVICES, ACCOUNT SETTINGS, SUBPROCESSORS, MAILBOX PROVIDER, ACCESS PERSONNEL, DATA LOCATIONS, RETENTION AND DPAs.]**
+**[CONFIRM THE EXACT CLOUDFLARE/RESEND SERVICES, ACCOUNT SETTINGS, SUBPROCESSORS, MAILBOX PROVIDER, ACCESS PERSONNEL, DATA LOCATIONS, RETENTION AND DPAs.]**
 
 No clinical record is intended to be sent through this website form or attached to the notification email.
 
@@ -51,7 +51,9 @@ Do not assume that choosing an EU business or website domain means all data rema
 
 ## 6. How long is information kept?
 
-The website temporarily keeps form progress in browser session storage while a visitor completes the form and clears the current form data after successful submission. The previous form's legacy session key is removed and old free-text/health-related fields are not migrated.
+Form details are held in the website application's in-memory state while the visitor moves between the inquiry steps. They are not intentionally written to browser storage. Refreshing or closing the page resets the in-progress form, and the form state is cleared after successful submission.
+
+On app startup, the previous form versions' legacy session-storage keys are removed; their old free-text and health-related fields are not migrated.
 
 The inquiry email and any copies in mailboxes, provider systems, logs and backups may remain after submission.
 
@@ -65,7 +67,7 @@ Subject to the applicable law and its conditions, you may have rights to request
 
 ## 8. Cookies and similar technologies
 
-The repository code review did not identify a configured analytics or advertising pixel in the inspected source. The site uses session storage to preserve form progress during the inquiry steps.
+The repository code review did not identify a configured analytics or advertising pixel in the inspected source. The site uses in-memory application state for the inquiry steps; it does not intentionally persist the current inquiry form to browser storage.
 
 **[VERIFY THE LIVE PRODUCTION SITE, TAG MANAGER, CDN, embedded content, server logs and browser storage. Update this section and deploy a consent manager before enabling non-essential tracking where required.]**
 
