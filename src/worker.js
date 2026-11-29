@@ -198,6 +198,54 @@ async function sendInquiry(request, env) {
     }, 502)
   }
 
+  // Send a separate receipt confirmation only for website form submissions.
+  // The business notification above remains the source of truth if this optional reply fails.
+  const confirmationText = [
+    'Hello ' + name + ',',
+    '',
+    'Thank you for contacting Smile Croatia.',
+    'We have received your inquiry. Our team will review your message and aims to reply within one business day.',
+    '',
+    'Please note that this is an automatic confirmation, not a clinical assessment or treatment recommendation.',
+    '',
+    'Kind regards,',
+    'Smile Croatia Team',
+    'info@smilecroatia.net',
+  ].join('\\n')
+
+  const confirmationHtml = '<p>Hello ' + escapeHtml(name) + ',</p>' +
+    '<p>Thank you for contacting Smile Croatia.</p>' +
+    '<p>We have received your inquiry. Our team will review your message and aims to reply within one business day.</p>' +
+    '<p>Please note that this is an automatic confirmation, not a clinical assessment or treatment recommendation.</p>' +
+    '<p>Kind regards,<br><strong>Smile Croatia Team</strong><br>info@smilecroatia.net</p>'
+
+  try {
+    const confirmationResponse = await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: {
+        authorization: 'Bearer ' + env.RESEND_API_KEY,
+        'content-type': 'application/json',
+      },
+      body: JSON.stringify({
+        from: env.RESEND_FROM_EMAIL.includes('<')
+          ? env.RESEND_FROM_EMAIL
+          : 'Smile Croatia <' + env.RESEND_FROM_EMAIL + '>',
+        to: [email],
+        reply_to: env.RESEND_TO_EMAIL,
+        subject: 'We received your inquiry | Smile Croatia',
+        text: confirmationText,
+        html: confirmationHtml,
+      }),
+    })
+
+    if (!confirmationResponse.ok) {
+      const confirmationError = await confirmationResponse.json().catch(() => ({}))
+      console.error('Resend could not send the inquiry receipt confirmation', confirmationResponse.status, confirmationError?.name || 'unknown error')
+    }
+  } catch (error) {
+    console.error('Could not send the inquiry receipt confirmation', error instanceof Error ? error.message : 'unknown error')
+  }
+
   return json({ success: true })
 }
 
