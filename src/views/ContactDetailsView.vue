@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { reactive } from 'vue'
+import { reactive, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import { ArrowRight, ChevronDown } from 'lucide-vue-next'
 import InquiryStepper from '@/components/contact/InquiryStepper.vue'
