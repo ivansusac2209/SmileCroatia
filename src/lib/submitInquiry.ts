@@ -3,8 +3,6 @@ import { countries } from '@/lib/countries'
 
 export interface InquiryPayload {
   details: InquiryDetails
-  needs: string
-  files: File[]
 }
 
 function countryName(code: string): string {
@@ -12,10 +10,10 @@ function countryName(code: string): string {
 }
 
 /**
- * Sends the inquiry and optional files to our same-origin Cloudflare Worker.
- * The Worker validates the payload and sends the email through Resend.
+ * Sends a general contact inquiry only.
+ * Health records and travel booking details are intentionally not collected here.
  */
-export async function submitInquiry({ details, needs, files }: InquiryPayload): Promise<void> {
+export async function submitInquiry({ details }: InquiryPayload): Promise<void> {
   const dial = countries.find((c) => c.code === details.phoneCountry)?.dialCode ?? ''
   const form = new FormData()
   form.append('name', details.fullName)
@@ -24,12 +22,6 @@ export async function submitInquiry({ details, needs, files }: InquiryPayload): 
   form.append('country', countryName(details.country))
   form.append('preferred_contact', details.contactMethod)
   form.append('message', details.message)
-  form.append('preferred_arrival', details.preferredArrival)
-  form.append('preferred_departure', details.preferredDeparture)
-  form.append('travelers', details.travelers)
-  form.append('travel_preferences', details.travelPreferences)
-  form.append('dental_needs', needs)
-  files.forEach((file) => form.append('attachment', file, file.name))
 
   const response = await fetch('/api/inquiry', {
     method: 'POST',
