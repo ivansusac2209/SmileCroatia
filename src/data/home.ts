@@ -19,13 +19,13 @@ export const steps = [
     image: '/images/step-upload.jpg',
     alt: 'Dentist examining a smiling patient',
     title: '1. Tell Us What You Need',
-    text: 'Share your dental concerns, existing treatment plan or the changes you would like to make.',
+    text: 'Tell us in general terms about your plans and preferred travel dates. Do not submit clinical details or records through this website.',
   },
   {
     image: '/images/step-offer.jpg',
     alt: 'Dental X-ray shown on a clinic monitor',
     title: '2. Review Your Treatment Options',
-    text: 'We help you understand the proposed treatment, appointments and next steps with a partner clinic.',
+    text: 'We help coordinate non-clinical planning; clinical records must only be shared through a secure, agreed process.',
   },
   {
     image: '/images/step-travel.jpg',
