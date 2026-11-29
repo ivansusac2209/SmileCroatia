@@ -56,6 +56,9 @@ function onSubmit() {
         <h1 class="text-3xl text-navy-900 sm:text-4xl">Your Contact Details</h1>
         <p class="mt-3 text-sm leading-6 text-muted">Share your contact details so we can respond to your inquiry and help plan your visit.</p>
         <p class="mx-auto mt-2 max-w-xl text-xs leading-5 text-muted">Your name, email address and phone number are required. You can add your preferred travel dates on the next step.</p>
+        <p class="mx-auto mt-4 max-w-2xl rounded-lg border border-line bg-surface p-4 text-left text-xs leading-5 text-muted">
+          We use the contact and travel-planning details you submit to respond to your inquiry. The inquiry is sent to our configured business inbox through our email provider, Resend. Our complete privacy notice is still being finalized; please do not submit clinical or other health information.
+        </p>
       </header>
 
       <form class="mt-10" novalidate @submit.prevent="onSubmit">
