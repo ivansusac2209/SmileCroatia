@@ -101,6 +101,9 @@ async function sendInquiry(request, env) {
   if (Object.keys(data).some((key) => !allowedFields.has(key))) {
     return json({ error: 'This form accepts contact and travel-planning details only. Do not submit medical information or files.' }, 400)
   }
+  if (Object.values(data).some((value) => typeof value !== 'string')) {
+    return json({ error: 'The submitted form contains an invalid field.' }, 400)
+  }
 
   const name = cleanText(data.name, 120)
   const email = cleanText(data.email, 254).toLowerCase()
@@ -112,10 +115,10 @@ async function sendInquiry(request, env) {
   const travelers = cleanText(data.travelers, 2)
   const accommodationPreference = cleanText(data.accommodation_preference, 20)
 
-  if (!name || !email || !EMAIL_RE.test(email)) {
-    return json({ error: 'Please provide your name and a valid email address.' }, 400)
+  if (!name || !email || !EMAIL_RE.test(email) || !phone || !country) {
+    return json({ error: 'Please provide your name, email, phone number and country.' }, 400)
   }
-  if (preferredContact && !CONTACT_METHODS.has(preferredContact)) {
+  if (!CONTACT_METHODS.has(preferredContact)) {
     return json({ error: 'Please select a valid contact method.' }, 400)
   }
   if (preferredArrival && !isIsoDateOrEmpty(preferredArrival)) {
@@ -127,10 +130,10 @@ async function sendInquiry(request, env) {
   if (preferredArrival && preferredDeparture && preferredDeparture < preferredArrival) {
     return json({ error: 'Departure date must be on or after the arrival date.' }, 400)
   }
-  if (travelers && !TRAVELER_COUNTS.has(travelers)) {
+  if (!TRAVELER_COUNTS.has(travelers)) {
     return json({ error: 'Please select a valid number of travelers.' }, 400)
   }
-  if (accommodationPreference && !ACCOMMODATION_PREFERENCES.has(accommodationPreference)) {
+  if (!ACCOMMODATION_PREFERENCES.has(accommodationPreference)) {
     return json({ error: 'Please select a valid accommodation preference.' }, 400)
   }
 
