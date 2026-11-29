@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, watch } from 'vue'
+import { ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { ArrowRight, LoaderCircle } from 'lucide-vue-next'
 import InquiryStepper from '@/components/contact/InquiryStepper.vue'
@@ -13,8 +13,6 @@ const store = useInquiryStore()
 const router = useRouter()
 const sending = ref(false)
 const error = ref('')
-
-watch(() => store.details, () => store.persist(), { deep: true })
 
 async function onSubmit() {
   error.value = ''
