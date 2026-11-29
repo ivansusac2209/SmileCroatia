@@ -65,7 +65,7 @@ function formatSize(bytes: number) {
       <Upload class="size-7 text-navy-800" stroke-width="1.5" />
       <span class="mt-3 text-sm font-medium text-navy-900 sm:mt-4">Upload your dental plan or files</span>
       <span class="mt-2 text-xs text-muted">Select up to 5 files at once, or drag and drop them here</span>
-      <span class="mt-1 text-xs text-muted">PDF, JPG, PNG, WEBP, DICOM · max 5 files, 8 MB total</span>
+      <span class="mt-1 text-xs text-muted">PDF, JPG, PNG, WEBP, DICOM · max 5 files, 5 MB each, 20 MB total</span>
     </button>
     <input
       ref="input"
