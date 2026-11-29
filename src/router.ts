@@ -118,7 +118,7 @@ router.afterEach((to) => {
   canonical.href = 'https://smilecroatia.net' + to.path
 
   const structuredDataId = 'smilecroatia-page-structured-data'
-  let structuredData = document.getElementById(structuredDataId)
+  let structuredData = document.head.querySelector<HTMLScriptElement>(`script#${structuredDataId}`)
   if (!structuredData) {
     structuredData = document.createElement('script')
     structuredData.id = structuredDataId
