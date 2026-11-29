@@ -35,7 +35,7 @@ Do not add marketing use to this list unless a separate, valid process and requi
 
 ## 4. Who receives the information?
 
-The current inquiry workflow sends submitted contact and travel-planning details from the website's Cloudflare Worker to the configured SmileCroatia business inbox using Resend.
+The current inquiry workflow sends submitted contact and travel-planning details from the website's Cloudflare Worker to the configured SmileCroatia business inbox using Resend. After the business notification is accepted by Resend, the Worker also attempts to send an automatic receipt confirmation to the email address supplied in the website form. This automatic reply is sent only for website form submissions; it is not an auto-responder for ordinary messages sent directly to the business inbox.
 
 **[CONFIRM THE EXACT CLOUDFLARE/RESEND SERVICES, ACCOUNT SETTINGS, SUBPROCESSORS, MAILBOX PROVIDER, ACCESS PERSONNEL, DATA LOCATIONS, RETENTION AND DPAs.]**
 
