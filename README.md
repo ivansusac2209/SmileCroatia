@@ -35,7 +35,7 @@ The public form accepts contact and travel-planning information only: name, emai
 
 **The form and Worker do not accept clinical records or health information.** File attachments, dental-needs free text and open-ended messages were removed from this flow. Do not ask patients to email X-rays, DICOM files, photographs of teeth, diagnoses, medical history or treatment plans. A separate secure document portal must be selected, assessed, configured and covered by appropriate privacy agreements before clinical information is collected or shared.
 
-The form uses session storage for the contact and trip fields while the user completes the steps. A legacy session-storage key from the previous form is removed and its message/health-related fields are not migrated.
+Form details remain in in-memory application state only while the visitor moves between the inquiry steps. They are not written to browser storage and are cleared after successful submission; refreshing the page resets the form. On app startup, legacy session-storage keys from older form versions are removed, including the previous free-text/health-related fields.
 
 ## Security notes
 
