@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import HeroSection from '@/components/home/HeroSection.vue'
+import TravelExperiences from '@/components/home/TravelExperiences.vue'
 import BeforeAfterGallery from '@/components/home/BeforeAfterGallery.vue'
 import FeaturedPackages from '@/components/home/FeaturedPackages.vue'
 import PackageIncludes from '@/components/home/PackageIncludes.vue'
@@ -8,11 +9,11 @@ import StatsStrip from '@/components/home/StatsStrip.vue'
 import PartnerClinics from '@/components/home/PartnerClinics.vue'
 import { faqs } from '@/data/faqs'
 import PatientStories from '@/components/home/PatientStories.vue'
-
 </script>
 
 <template>
   <HeroSection />
+  <TravelExperiences />
   <StatsStrip />
   <FeaturedPackages />
   <PackageIncludes />
