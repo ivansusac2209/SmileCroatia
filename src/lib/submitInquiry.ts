@@ -12,8 +12,9 @@ function countryName(code: string): string {
 }
 
 /**
- * Sends the inquiry and optional files to our same-origin Cloudflare Worker.
- * The Worker validates the payload and sends the email through Resend.
+ * Sends an inquiry and optional files to our same-origin Cloudflare Worker.
+ * This is an inquiry only: it does not book or purchase flights, accommodation,
+ * transfers or dental treatment.
  */
 export async function submitInquiry({ details, needs, files }: InquiryPayload): Promise<void> {
   const dial = countries.find((c) => c.code === details.phoneCountry)?.dialCode ?? ''
@@ -28,6 +29,8 @@ export async function submitInquiry({ details, needs, files }: InquiryPayload): 
   form.append('preferred_departure', details.preferredDeparture)
   form.append('travelers', details.travelers)
   form.append('travel_preferences', details.travelPreferences)
+  form.append('flight_arrangement', details.flightArrangement)
+  form.append('departure_airport', details.departureAirport)
   form.append('dental_needs', needs)
   files.forEach((file) => form.append('attachment', file, file.name))
 
