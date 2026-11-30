@@ -12,20 +12,13 @@ const ALLOWED_TYPES = new Set([
 function json(data, status = 200) {
   return new Response(JSON.stringify(data), {
     status,
-    headers: {
-      'content-type': 'application/json; charset=utf-8',
-      'cache-control': 'no-store',
-    },
+    headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' },
   })
 }
 
 function escapeHtml(value) {
   return String(value ?? '').replace(/[&<>"']/g, (character) => ({
-    '&': '&amp;',
-    '<': '&lt;',
-    '>': '&gt;',
-    '"': '&quot;',
-    "'": '&#39;',
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
   })[character])
 }
 
@@ -58,24 +51,16 @@ function toBase64(buffer) {
 }
 
 async function sendInquiry(request, env) {
-  if (request.method !== 'POST') {
-    return json({ error: 'Method not allowed.' }, 405)
-  }
+  if (request.method !== 'POST') return json({ error: 'Method not allowed.' }, 405)
 
   const origin = request.headers.get('origin')
-  if (origin && origin !== new URL(request.url).origin) {
-    return json({ error: 'Invalid request origin.' }, 403)
-  }
+  if (origin && origin !== new URL(request.url).origin) return json({ error: 'Invalid request origin.' }, 403)
 
   const length = Number(request.headers.get('content-length') || 0)
-  if (length > 27 * 1024 * 1024) {
-    return json({ error: 'The upload is too large. Please use smaller files.' }, 413)
-  }
+  if (length > 27 * 1024 * 1024) return json({ error: 'The upload is too large. Please use smaller files.' }, 413)
 
   if (!env.RESEND_API_KEY || !env.RESEND_FROM_EMAIL || !env.RESEND_TO_EMAIL) {
-    return json({
-      error: 'The inquiry service is not configured yet. Please try again later or contact us by email.',
-    }, 503)
+    return json({ error: 'The inquiry service is not configured yet. Please try again later or contact us by email.' }, 503)
   }
 
   let form
@@ -96,58 +81,42 @@ async function sendInquiry(request, env) {
   const preferredDeparture = String(form.get('preferred_departure') || '').trim().slice(0, 20)
   const travelers = String(form.get('travelers') || '').trim().slice(0, 20)
   const travelPreferences = String(form.get('travel_preferences') || '').trim().slice(0, 2000)
+  const flightArrangementRaw = String(form.get('flight_arrangement') || 'self').trim()
+  const flightArrangement = ['assistance', 'self'].includes(flightArrangementRaw) ? flightArrangementRaw : 'self'
+  const departureAirport = String(form.get('departure_airport') || '').trim().slice(0, 160)
 
   if (!name || !email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     return json({ error: 'Please provide your name and a valid email address.' }, 400)
   }
 
   const files = form.getAll('attachment').filter((entry) => entry instanceof File && entry.size > 0)
-  if (files.length > MAX_FILES) {
-    return json({ error: 'Please upload no more than 5 files.' }, 400)
-  }
+  if (files.length > MAX_FILES) return json({ error: 'Please upload no more than 5 files.' }, 400)
 
   let totalFileSize = 0
   const attachments = []
   for (const file of files) {
     const contentType = getFileType(file)
-    if (!ALLOWED_TYPES.has(contentType)) {
-      return json({ error: 'Please upload PNG, JPG, WEBP, PDF or DICOM files only.' }, 400)
-    }
-    if (file.size > MAX_FILE_SIZE) {
-      return json({ error: 'Each file must be 5 MB or smaller.' }, 400)
-    }
+    if (!ALLOWED_TYPES.has(contentType)) return json({ error: 'Please upload PNG, JPG, WEBP, PDF or DICOM files only.' }, 400)
+    if (file.size > MAX_FILE_SIZE) return json({ error: 'Each file must be 5 MB or smaller.' }, 400)
     totalFileSize += file.size
-    if (totalFileSize > MAX_TOTAL_FILE_SIZE) {
-      return json({ error: 'The combined size of your files must be 20 MB or smaller.' }, 400)
-    }
-    attachments.push({
-      filename: safeFilename(file.name),
-      content: toBase64(await file.arrayBuffer()),
-      content_type: contentType,
-    })
+    if (totalFileSize > MAX_TOTAL_FILE_SIZE) return json({ error: 'The combined size of your files must be 20 MB or smaller.' }, 400)
+    attachments.push({ filename: safeFilename(file.name), content: toBase64(await file.arrayBuffer()), content_type: contentType })
   }
 
+  const flightLabel = flightArrangement === 'assistance'
+    ? 'Client requests flight-finding/booking assistance (no booking authorized by this inquiry)'
+    : 'Client will arrange and purchase their own flight'
+
   const text = [
-    'New inquiry from SmileCroatia',
-    '',
-    `Name: ${name}`,
-    `Email: ${email}`,
-    `Phone: ${phone || 'Not provided'}`,
-    `Country: ${country || 'Not provided'}`,
-    `Preferred contact: ${preferredContact || 'Not provided'}`,
-    `Preferred arrival: ${preferredArrival || 'Not provided'}`,
-    `Preferred departure: ${preferredDeparture || 'Not provided'}`,
-    `Travelers: ${travelers || 'Not provided'}`,
-    `Travel preferences: ${travelPreferences || 'Not provided'}`,
-    '',
-    'Message:',
-    message || 'Not provided',
-    '',
-    'Dental needs:',
-    dentalNeeds || 'Not provided',
-    '',
+    'New inquiry from SmileCroatia', '',
+    `Name: ${name}`, `Email: ${email}`, `Phone: ${phone || 'Not provided'}`,
+    `Country: ${country || 'Not provided'}`, `Preferred contact: ${preferredContact || 'Not provided'}`,
+    `Preferred arrival: ${preferredArrival || 'Not provided'}`, `Preferred departure: ${preferredDeparture || 'Not provided'}`,
+    `Travelers: ${travelers || 'Not provided'}`, `Departure airport: ${departureAirport || 'Not provided'}`,
+    `Flight arrangement: ${flightLabel}`, `Travel preferences: ${travelPreferences || 'Not provided'}`,
+    '', 'Message:', message || 'Not provided', '', 'Dental needs:', dentalNeeds || 'Not provided', '',
     `Attachments: ${attachments.length}`,
-  ].join('\\n')
+  ].join('\n')
 
   const html = `
     <h2>New inquiry from SmileCroatia</h2>
@@ -160,9 +129,11 @@ async function sendInquiry(request, env) {
       <tr><th align="left">Preferred arrival</th><td>${escapeHtml(preferredArrival || 'Not provided')}</td></tr>
       <tr><th align="left">Preferred departure</th><td>${escapeHtml(preferredDeparture || 'Not provided')}</td></tr>
       <tr><th align="left">Travelers</th><td>${escapeHtml(travelers || 'Not provided')}</td></tr>
-      <tr><th align="left">Travel preferences</th><td>${escapeHtml(travelPreferences || 'Not provided').replace(/\\n/g, '<br>')}</td></tr>
-      <tr><th align="left">Message</th><td>${escapeHtml(message || 'Not provided').replace(/\\n/g, '<br>')}</td></tr>
-      <tr><th align="left">Dental needs</th><td>${escapeHtml(dentalNeeds || 'Not provided').replace(/\\n/g, '<br>')}</td></tr>
+      <tr><th align="left">Departure airport</th><td>${escapeHtml(departureAirport || 'Not provided')}</td></tr>
+      <tr><th align="left">Flight arrangement</th><td>${escapeHtml(flightLabel)}</td></tr>
+      <tr><th align="left">Travel preferences</th><td>${escapeHtml(travelPreferences || 'Not provided').replace(/\n/g, '<br>')}</td></tr>
+      <tr><th align="left">Message</th><td>${escapeHtml(message || 'Not provided').replace(/\n/g, '<br>')}</td></tr>
+      <tr><th align="left">Dental needs</th><td>${escapeHtml(dentalNeeds || 'Not provided').replace(/\n/g, '<br>')}</td></tr>
       <tr><th align="left">Attachments</th><td>${attachments.length}</td></tr>
     </table>
   `
@@ -171,17 +142,10 @@ async function sendInquiry(request, env) {
   try {
     response = await fetch('https://api.resend.com/emails', {
       method: 'POST',
-      headers: {
-        authorization: `Bearer ${env.RESEND_API_KEY}`,
-        'content-type': 'application/json',
-      },
+      headers: { authorization: `Bearer ${env.RESEND_API_KEY}`, 'content-type': 'application/json' },
       body: JSON.stringify({
-        from: env.RESEND_FROM_EMAIL,
-        to: [env.RESEND_TO_EMAIL],
-        reply_to: email,
-        subject: `New SmileCroatia inquiry from ${name}`,
-        text,
-        html,
+        from: env.RESEND_FROM_EMAIL, to: [env.RESEND_TO_EMAIL], reply_to: email,
+        subject: `New SmileCroatia inquiry from ${name}`, text, html,
         ...(attachments.length ? { attachments } : {}),
       }),
     })
@@ -205,9 +169,7 @@ async function sendInquiry(request, env) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url)
-    if (url.pathname === '/api/inquiry') {
-      return sendInquiry(request, env)
-    }
+    if (url.pathname === '/api/inquiry') return sendInquiry(request, env)
     return env.ASSETS.fetch(request)
   },
 }
