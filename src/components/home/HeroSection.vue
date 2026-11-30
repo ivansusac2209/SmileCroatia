@@ -1,39 +1,55 @@
 <script setup lang="ts">
-import { ArrowRight, Users, Plane, Stethoscope } from 'lucide-vue-next'
+import { ArrowRight, Compass, HeartHandshake, Stethoscope } from 'lucide-vue-next'
 import BaseButton from '@/components/ui/BaseButton.vue'
 </script>
 
 <template>
-  <section class="relative isolate w-full max-w-full overflow-x-hidden bg-[#f5f8fa]">
-    <div class="absolute inset-0 -z-10 hidden lg:block lg:left-[34%]">
-      <img src="/images/Osmijesi%20uz%20Jadran%20u%20ordinaciji.png" alt="A patient smiling with her dentist in a modern dental clinic overlooking Croatia’s Adriatic coast" class="h-full w-full object-cover object-center" fetchpriority="high" />
-      <div class="absolute inset-0 bg-gradient-to-r from-[#f5f8fa] via-[#f5f8fa]/90 to-[#f5f8fa]/10 lg:via-[#f5f8fa]/55 lg:to-transparent" />
-    </div>
-    <div class="container-page relative flex min-h-0 w-full min-w-0 max-w-full items-center py-7 sm:min-h-[540px] sm:py-16 lg:min-h-[500px] lg:py-20">
-      <div class="w-full min-w-0 max-w-full sm:max-w-2xl">
-        <p class="text-[11px] font-semibold tracking-[0.16em] text-navy-900">DENTAL CARE & TRAVEL IN CROATIA</p>
-        <h1 class="mt-3 w-full max-w-full whitespace-normal break-words text-[2rem] leading-[1.08] text-navy-900 sm:mt-4 sm:max-w-2xl sm:text-5xl lg:text-[3.65rem] xl:text-[4rem]">
-          Your Smile, Our Priority
-        </h1>
-        <p class="mt-3 w-full max-w-full text-[15px] leading-[1.55] text-navy-800 sm:mt-5 sm:max-w-xl sm:text-lg sm:leading-7">
-          <span class="sm:hidden">Dental care and your stay in Croatia, coordinated through one point of contact. Your dentist guides treatment decisions; we help organize appointments, accommodation and local transfers.</span>
-          <span class="hidden sm:inline">Plan your dental treatment and your stay in Croatia with one point of contact. We coordinate communication with dental providers, appointments, accommodation and local transfers, while your dentist guides all clinical decisions. You book your flights; we help organize the rest.</span>
+  <section class="overflow-hidden bg-[#f6f5f0]">
+    <div class="container-page grid items-center gap-8 py-9 sm:py-14 lg:min-h-[570px] lg:grid-cols-[0.94fr_1.06fr] lg:gap-12 lg:py-16">
+      <div class="max-w-2xl">
+        <p class="inline-flex items-center gap-2 text-[11px] font-semibold tracking-[0.18em] text-[#9b7846]">
+          <span class="h-px w-7 bg-[#b99661]" />
+          DENTAL CARE · CROATIAN EXPERIENCES
         </p>
-        <div class="mt-4 flex w-full min-w-0 max-w-full flex-col gap-2 sm:mt-7 sm:flex-row sm:gap-3">
-          <BaseButton :to="{ name: 'contact-details' }">Get My Personalized Proposal <ArrowRight class="size-4" /></BaseButton>
-          <BaseButton :to="{ path: '/', hash: '#dental-treatments' }" variant="outline">Explore Treatments</BaseButton>
+        <h1 class="mt-5 text-[2.55rem] leading-[1.04] text-navy-900 sm:text-5xl lg:text-[3.8rem]">
+          A healthier smile.<br />
+          <span class="text-[#9b7846]">A richer Croatian escape.</span>
+        </h1>
+        <p class="mt-5 max-w-xl text-base leading-7 text-[#52616a] sm:text-lg sm:leading-8">
+          Discover dental care in Croatia and make time for the places that make this coast unforgettable. We help coordinate your clinic conversations and the practical details of your stay.
+        </p>
+        <div class="mt-7 flex flex-col gap-3 sm:flex-row">
+          <BaseButton :to="{ name: 'contact-details' }">Plan Your Dental Visit <ArrowRight class="size-4" /></BaseButton>
+          <BaseButton :to="{ path: '/', hash: '#explore-croatia' }" variant="outline">Explore Croatia <Compass class="size-4" /></BaseButton>
         </div>
+        <div class="mt-8 grid max-w-xl grid-cols-2 gap-3 sm:grid-cols-3">
+          <div class="flex items-center gap-2 rounded-lg border border-[#e4e1d8] bg-white/70 p-3 text-xs font-medium leading-5 text-navy-900">
+            <Stethoscope class="size-5 shrink-0 text-[#9b7846]" /> Dentist-led care
+          </div>
+          <div class="flex items-center gap-2 rounded-lg border border-[#e4e1d8] bg-white/70 p-3 text-xs font-medium leading-5 text-navy-900">
+            <HeartHandshake class="size-5 shrink-0 text-[#9b7846]" /> Personal coordination
+          </div>
+          <div class="col-span-2 flex items-center gap-2 rounded-lg border border-[#e4e1d8] bg-white/70 p-3 text-xs font-medium leading-5 text-navy-900 sm:col-span-1">
+            <Compass class="size-5 shrink-0 text-[#9b7846]" /> Discover the Adriatic
+          </div>
+        </div>
+      </div>
+
+      <div class="relative min-h-[300px] overflow-hidden rounded-2xl sm:min-h-[430px] lg:min-h-[465px]">
         <img
-          src="/images/Osmijesi%20uz%20Jadran%20u%20ordinaciji.png"
-          alt="A woman seated in a dental clinic with her dentist"
-          class="mt-4 block h-[205px] w-full max-w-full rounded-md object-cover object-center sm:mt-7 sm:h-auto sm:max-h-[360px] sm:object-contain lg:hidden"
+          src="/images/primostennn.jpg"
+          alt="Primošten on Croatia’s Adriatic coast, surrounded by clear blue sea"
+          class="absolute inset-0 h-full w-full object-cover"
           fetchpriority="high"
         />
-        <ul class="mt-4 grid w-full min-w-0 grid-cols-2 gap-2 sm:mt-9 sm:max-w-lg sm:grid-cols-3 sm:gap-5">
-          <li class="flex min-w-0 items-center gap-2.5 rounded-lg border border-[#e1e8ed] bg-white/80 p-3 text-sm font-medium leading-5 text-navy-900 sm:gap-2 sm:rounded-none sm:border-0 sm:bg-transparent sm:p-0 sm:text-xs"><Stethoscope class="size-6 shrink-0 sm:size-7" stroke-width="1.5" /><span>Dentist-led<br />treatment decisions</span></li>
-          <li class="flex min-w-0 items-center gap-2.5 rounded-lg border border-[#e1e8ed] bg-white/80 p-3 text-sm font-medium leading-5 text-navy-900 sm:gap-2 sm:rounded-none sm:border-0 sm:bg-transparent sm:p-0 sm:text-xs"><Users class="size-6 shrink-0 sm:size-7" stroke-width="1.5" /><span>Clinic & appointment<br />coordination</span></li>
-          <li class="col-span-2 flex min-w-0 items-center gap-2.5 rounded-lg border border-[#e1e8ed] bg-white/80 p-3 text-sm font-medium leading-5 text-navy-900 sm:col-span-1 sm:gap-2 sm:rounded-none sm:border-0 sm:bg-transparent sm:p-0 sm:text-xs"><Plane class="size-6 shrink-0 sm:size-7" stroke-width="1.5" /><span>Accommodation & local transfers</span></li>
-        </ul>
+        <div class="absolute inset-0 bg-gradient-to-t from-[#10283a]/65 via-transparent to-transparent" />
+        <div class="absolute inset-x-0 bottom-0 p-5 text-white sm:p-7">
+          <p class="text-[10px] font-semibold tracking-[0.18em] text-[#ead5ad]">THE ADRIATIC, AT YOUR PACE</p>
+          <p class="mt-2 max-w-sm font-serif text-2xl leading-tight sm:text-3xl">Make your time in Croatia part of the experience.</p>
+        </div>
+        <div class="absolute right-4 top-4 rounded-full border border-white/40 bg-white/90 px-3 py-2 text-[10px] font-semibold tracking-[0.12em] text-navy-900 backdrop-blur">
+          CROATIA · ADRIATIC
+        </div>
       </div>
     </div>
   </section>
