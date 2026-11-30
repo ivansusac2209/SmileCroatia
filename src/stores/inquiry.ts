@@ -3,6 +3,7 @@ import type { CountryCode } from 'libphonenumber-js'
 import { DEFAULT_COUNTRY } from '@/lib/countries'
 
 export type ContactMethod = 'email' | 'phone' | 'whatsapp'
+export type FlightArrangement = 'assistance' | 'self'
 
 export interface InquiryDetails {
   fullName: string
@@ -16,6 +17,8 @@ export interface InquiryDetails {
   preferredDeparture: string
   travelers: string
   travelPreferences: string
+  flightArrangement: FlightArrangement
+  departureAirport: string
 }
 
 const STORAGE_KEY = 'smilecroatia-inquiry'
@@ -33,10 +36,12 @@ function emptyDetails(): InquiryDetails {
     preferredDeparture: '',
     travelers: '1',
     travelPreferences: '',
+    flightArrangement: 'self',
+    departureAirport: '',
   }
 }
 
-// Text fields survive a page refresh via sessionStorage; selected files cannot be stored and are kept in memory only.
+// Text fields survive a page refresh via sessionStorage; selected files remain in memory only.
 function loadSaved(): { details: InquiryDetails; needs: string; detailsComplete: boolean } {
   try {
     const raw = sessionStorage.getItem(STORAGE_KEY)
@@ -45,7 +50,7 @@ function loadSaved(): { details: InquiryDetails; needs: string; detailsComplete:
       return { details: { ...emptyDetails(), ...saved.details }, needs: saved.needs ?? '', detailsComplete: !!saved.detailsComplete }
     }
   } catch {
-    // storage unavailable or corrupt: start fresh
+    // Storage unavailable or corrupt: start fresh.
   }
   return { details: emptyDetails(), needs: '', detailsComplete: false }
 }
@@ -67,7 +72,7 @@ export const useInquiryStore = defineStore('inquiry', {
           JSON.stringify({ details: this.details, needs: this.needs, detailsComplete: this.detailsComplete }),
         )
       } catch {
-        // ignore: persistence is a convenience
+        // Persistence is a convenience.
       }
     },
     markSubmitted() {
@@ -79,7 +84,7 @@ export const useInquiryStore = defineStore('inquiry', {
       try {
         sessionStorage.removeItem(STORAGE_KEY)
       } catch {
-        // ignore
+        // Ignore storage errors.
       }
     },
   },
